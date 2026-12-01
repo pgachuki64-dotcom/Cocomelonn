@@ -1,0 +1,153 @@
+:root {
+  --pink: #ff6b9d;
+  --deep: #c2185b;
+  --blush: #ffe4ec;
+  --cream: #fff8f5;
+  --ink: #4a2c3a;
+  --gold: #e8b86d;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Poppins", sans-serif;
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--cream), var(--blush));
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+h1, h2 { font-family: "Great Vibes", cursive; font-weight: 400; color: var(--deep); }
+section { padding: 90px 20px; max-width: 1000px; margin: 0 auto; text-align: center; }
+h2 { font-size: clamp(2.2rem, 6vw, 3.4rem); margin-bottom: 30px; }
+
+/* Floating hearts */
+#hearts { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.heart {
+  position: absolute;
+  bottom: -40px;
+  animation: floatUp linear forwards;
+  opacity: 0.7;
+}
+@keyframes floatUp {
+  to { transform: translateY(-110vh) rotate(25deg); opacity: 0; }
+}
+
+section, header, footer { position: relative; z-index: 1; }
+
+/* Hero */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,107,157,.25), transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(232,184,109,.25), transparent 50%);
+}
+.eyebrow { letter-spacing: 4px; text-transform: uppercase; font-size: .85rem; color: var(--pink); margin-bottom: 10px; }
+.hero h1 { font-size: clamp(3rem, 12vw, 7rem); line-height: 1.1; }
+.hero .name {
+  background: linear-gradient(90deg, var(--pink), var(--deep), var(--gold));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 4s linear infinite;
+  background-size: 200% auto;
+}
+@keyframes shine { to { background-position: 200% center; } }
+.subtitle { font-size: 1.3rem; margin: 15px 0 35px; }
+.scroll-hint { position: absolute; bottom: 25px; font-size: 1.8rem; color: var(--pink); animation: bounce 1.6s infinite; }
+@keyframes bounce { 50% { transform: translateY(10px); } }
+
+/* Button */
+.btn {
+  display: inline-block;
+  padding: 14px 34px;
+  border: none;
+  border-radius: 50px;
+  background: linear-gradient(135deg, var(--pink), var(--deep));
+  color: #fff;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(194,24,91,.35);
+  transition: transform .25s, box-shadow .25s;
+}
+.btn:hover { transform: translateY(-4px) scale(1.04); box-shadow: 0 12px 28px rgba(194,24,91,.45); }
+
+/* Counter */
+.counter { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; }
+.counter div {
+  background: #fff;
+  border-radius: 18px;
+  padding: 20px 26px;
+  min-width: 100px;
+  box-shadow: 0 8px 24px rgba(194,24,91,.12);
+}
+.counter span { display: block; font-size: 2.4rem; font-weight: 600; color: var(--deep); }
+.counter small { text-transform: uppercase; letter-spacing: 2px; font-size: .7rem; color: var(--pink); }
+.counter-note { margin-top: 25px; font-style: italic; }
+
+/* Letter */
+.letter {
+  background: #fffdf9;
+  border-radius: 20px;
+  padding: 50px 40px;
+  box-shadow: 0 15px 40px rgba(0,0,0,.1);
+  border: 1px solid #f3d9c9;
+  text-align: left;
+  position: relative;
+}
+.letter::before { content: "💌"; position: absolute; top: -22px; left: 50%; transform: translateX(-50%); font-size: 2.4rem; }
+.letter h2 { text-align: center; }
+#typed { font-size: 1.08rem; white-space: pre-line; min-height: 200px; }
+#typed.done::after { content: ""; }
+#typed:not(.done)::after { content: "|"; animation: blink .8s infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.signature { margin-top: 30px; text-align: right; }
+.signature span { font-family: "Great Vibes", cursive; font-size: 2.4rem; color: var(--deep); }
+
+/* Cards */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+.card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 32px 22px;
+  box-shadow: 0 8px 24px rgba(194,24,91,.1);
+  transition: transform .3s;
+}
+.card:hover { transform: translateY(-8px) rotate(-1deg); }
+.card .icon { font-size: 2.6rem; margin-bottom: 10px; }
+.card h3 { color: var(--deep); margin-bottom: 8px; }
+
+/* Promises */
+.promises { list-style: none; max-width: 650px; margin: 0 auto; text-align: left; }
+.promises li {
+  background: #fff; margin-bottom: 14px; padding: 16px 20px 16px 52px;
+  border-radius: 14px; position: relative; box-shadow: 0 4px 14px rgba(0,0,0,.06);
+}
+.promises li::before { content: "💗"; position: absolute; left: 16px; top: 14px; }
+
+/* Finale */
+.finale .big { font-family: "Great Vibes", cursive; font-size: clamp(2rem, 7vw, 3.6rem); color: var(--deep); margin-bottom: 25px; }
+.love-msg { margin-top: 20px; font-size: 1.2rem; min-height: 32px; font-weight: 600; color: var(--deep); }
+
+footer { text-align: center; padding: 30px; font-size: .9rem; opacity: .75; }
+
+/* Reveal on scroll */
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity .9s, transform .9s; }
+.reveal.visible { opacity: 1; transform: none; }
+
+@media (max-width: 600px) {
+  section { padding: 60px 16px; }
+  .letter { padding: 40px 22px; }
+  .counter div { min-width: 76px; padding: 14px; }
+  .counter span { font-size: 1.8rem; }
+}

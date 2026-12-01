@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thank you, Lucy 💖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>:root {
+  --pink: #ff6b9d;
+  --deep: #c2185b;
+  --blush: #ffe4ec;
+  --cream: #fff8f5;
+  --ink: #4a2c3a;
+  --gold: #e8b86d;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Poppins", sans-serif;
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--cream), var(--blush));
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+h1, h2 { font-family: "Great Vibes", cursive; font-weight: 400; color: var(--deep); }
+section { padding: 90px 20px; max-width: 1000px; margin: 0 auto; text-align: center; }
+h2 { font-size: clamp(2.2rem, 6vw, 3.4rem); margin-bottom: 30px; }
+
+/* Floating hearts */
+#hearts { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.heart {
+  position: absolute;
+  bottom: -40px;
+  animation: floatUp linear forwards;
+  opacity: 0.7;
+}
+@keyframes floatUp {
+  to { transform: translateY(-110vh) rotate(25deg); opacity: 0; }
+}
+
+section, header, footer { position: relative; z-index: 1; }
+
+/* Hero */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,107,157,.25), transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(232,184,109,.25), transparent 50%);
+}
+.eyebrow { letter-spacing: 4px; text-transform: uppercase; font-size: .85rem; color: var(--pink); margin-bottom: 10px; }
+.hero h1 { font-size: clamp(3rem, 12vw, 7rem); line-height: 1.1; }
+.hero .name {
+  background: linear-gradient(90deg, var(--pink), var(--deep), var(--gold));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 4s linear infinite;
+  background-size: 200% auto;
+}
+@keyframes shine { to { background-position: 200% center; } }
+.subtitle { font-size: 1.3rem; margin: 15px 0 35px; }
+.scroll-hint { position: absolute; bottom: 25px; font-size: 1.8rem; color: var(--pink); animation: bounce 1.6s infinite; }
+@keyframes bounce { 50% { transform: translateY(10px); } }
+
+/* Button */
+.btn {
+  display: inline-block;
+  padding: 14px 34px;
+  border: none;
+  border-radius: 50px;
+  background: linear-gradient(135deg, var(--pink), var(--deep));
+  color: #fff;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(194,24,91,.35);
+  transition: transform .25s, box-shadow .25s;
+}
+.btn:hover { transform: translateY(-4px) scale(1.04); box-shadow: 0 12px 28px rgba(194,24,91,.45); }
+
+/* Counter */
+.counter { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; }
+.counter div {
+  background: #fff;
+  border-radius: 18px;
+  padding: 20px 26px;
+  min-width: 100px;
+  box-shadow: 0 8px 24px rgba(194,24,91,.12);
+}
+.counter span { display: block; font-size: 2.4rem; font-weight: 600; color: var(--deep); }
+.counter small { text-transform: uppercase; letter-spacing: 2px; font-size: .7rem; color: var(--pink); }
+.counter-note { margin-top: 25px; font-style: italic; }
+
+/* Letter */
+.letter {
+  background: #fffdf9;
+  border-radius: 20px;
+  padding: 50px 40px;
+  box-shadow: 0 15px 40px rgba(0,0,0,.1);
+  border: 1px solid #f3d9c9;
+  text-align: left;
+  position: relative;
+}
+.letter::before { content: "💌"; position: absolute; top: -22px; left: 50%; transform: translateX(-50%); font-size: 2.4rem; }
+.letter h2 { text-align: center; }
+#typed { font-size: 1.08rem; white-space: pre-line; min-height: 200px; }
+#typed.done::after { content: ""; }
+#typed:not(.done)::after { content: "|"; animation: blink .8s infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.signature { margin-top: 30px; text-align: right; }
+.signature span { font-family: "Great Vibes", cursive; font-size: 2.4rem; color: var(--deep); }
+
+/* Cards */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; }
+.card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 32px 22px;
+  box-shadow: 0 8px 24px rgba(194,24,91,.1);
+  transition: transform .3s;
+}
+.card:hover { transform: translateY(-8px) rotate(-1deg); }
+.card .icon { font-size: 2.6rem; margin-bottom: 10px; }
+.card h3 { color: var(--deep); margin-bottom: 8px; }
+
+/* Promises */
+.promises { list-style: none; max-width: 650px; margin: 0 auto; text-align: left; }
+.promises li {
+  background: #fff; margin-bottom: 14px; padding: 16px 20px 16px 52px;
+  border-radius: 14px; position: relative; box-shadow: 0 4px 14px rgba(0,0,0,.06);
+}
+.promises li::before { content: "💗"; position: absolute; left: 16px; top: 14px; }
+
+/* Finale */
+.finale .big { font-family: "Great Vibes", cursive; font-size: clamp(2rem, 7vw, 3.6rem); color: var(--deep); margin-bottom: 25px; }
+.love-msg { margin-top: 20px; font-size: 1.2rem; min-height: 32px; font-weight: 600; color: var(--deep); }
+
+footer { text-align: center; padding: 30px; font-size: .9rem; opacity: .75; }
+
+/* Reveal on scroll */
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity .9s, transform .9s; }
+.reveal.visible { opacity: 1; transform: none; }
+
+@media (max-width: 600px) {
+  section { padding: 60px 16px; }
+  .letter { padding: 40px 22px; }
+  .counter div { min-width: 76px; padding: 14px; }
+  .counter span { font-size: 1.8rem; }
+}
+</style>
+</head>
+<body>
+  <!-- Floating hearts live here -->
+  <div id="hearts" aria-hidden="true"></div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <p class="eyebrow">A little something for you</p>
+    <h1>Thank you, <span class="name">Lucy</span></h1>
+    <p class="subtitle">For saying <strong>yes</strong> 💍❤️</p>
+    <a href="#letter" class="btn" id="startBtn">Open my letter 💌</a>
+    <div class="scroll-hint">↓</div>
+  </header>
+
+  <!-- COUNTER -->
+  <section class="counter-section reveal">
+    <h2>Since you said yes…</h2>
+    <div class="counter" id="counter">
+      <div><span id="days">0</span><small>Days</small></div>
+      <div><span id="hours">0</span><small>Hours</small></div>
+      <div><span id="minutes">0</span><small>Minutes</small></div>
+      <div><span id="seconds">0</span><small>Seconds</small></div>
+    </div>
+    <p class="counter-note">…and I'm still the luckiest man alive.</p>
+  </section>
+
+  <!-- LETTER -->
+  <section id="letter" class="letter-section reveal">
+    <div class="letter">
+      <h2>My dear Lucy,</h2>
+      <p id="typed" data-typed></p>
+      <p class="signature">Forever yours,<br /><span>Peter</span></p>
+    </div>
+  </section>
+
+  <!-- REASONS -->
+  <section class="reasons-section reveal">
+    <h2>Why I'm so grateful</h2>
+    <div class="cards">
+      <article class="card">
+        <div class="icon">🌸</div>
+        <h3>Your Smile</h3>
+        <p>It lights up my worst days and makes my best days even better.</p>
+      </article>
+      <article class="card">
+        <div class="icon">🤝</div>
+        <h3>Your Trust</h3>
+        <p>Saying yes to me meant believing in us. I promise to honor that every day.</p>
+      </article>
+      <article class="card">
+        <div class="icon">💖</div>
+        <h3>Your Heart</h3>
+        <p>Kind, warm and beautiful. You make me want to be a better man.</p>
+      </article>
+      <article class="card">
+        <div class="icon">✨</div>
+        <h3>Our Future</h3>
+        <p>I can't wait for every adventure, laugh and quiet moment we'll share.</p>
+      </article>
+    </div>
+  </section>
+
+
+  <!-- PROMISES -->
+  <section class="promises-section reveal">
+    <h2>My promises to you</h2>
+    <ul class="promises">
+      <li>To always listen, and to always make you laugh.</li>
+      <li>To choose you, again and again, every single day.</li>
+      <li>To stand beside you in every dream and every storm.</li>
+      <li>To never stop saying thank you.</li>
+    </ul>
+  </section>
+
+  <!-- FINALE -->
+  <section class="finale reveal">
+    <h2>One more time…</h2>
+    <p class="big">Thank you for saying yes, Lucy.</p>
+    <button class="btn" id="loveBtn">Click if you love me 💕</button>
+    <p id="loveMsg" class="love-msg"></p>
+  </section>
+
+  <footer>
+    <p>Made with ❤️ by Peter, for Lucy</p>
+  </footer>
+
+  <script>/* ============================================
+   EDIT THIS SECTION TO PERSONALIZE THE SITE
+   ============================================ */
+const CONFIG = {
+  // The date and time Lucy said YES (year, month, day, hour, minute)
+  // NOTE: month is 0-based in JavaScript (0 = January, 11 = December)
+  yesDate: new Date(2026, 10, 25, 23, 17, 0),
+
+  // Your letter. Use \n for a new line.
+  letter:
+    "Thank you for saying yes.\n\n" +
+    "Those three little letters changed my whole world. When I asked, my heart was racing, " +
+    "and when you answered, it felt like everything finally made sense.\n\n" +
+    "You are the calm in my chaos, the laughter in my day, and the person I want to " +
+    "share every moment with. I promise to love you, respect you, and cherish you " +
+    "for as long as you'll let me.\n\n" +
+    "Thank you for choosing me, Lucy. I will never take it for granted.",
+
+  // Messages shown when she clicks the final button
+  loveMessages: [
+    "I love you too, Lucy! 💖",
+    "You are my everything. 🌹",
+    "Forever and always. ♾️",
+    "Best yes of my life. 💍",
+    "You make my heart smile. 😍"
+  ]
+};
+
+/* ============================================
+   FLOATING HEARTS
+   ============================================ */
+const heartsBox = document.getElementById("hearts");
+const heartSymbols = ["❤️", "💖", "💕", "💗", "🌸", "✨"];
+
+function spawnHeart() {
+  const h = document.createElement("span");
+  h.className = "heart";
+  h.textContent = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.fontSize = 14 + Math.random() * 26 + "px";
+  h.style.animationDuration = 6 + Math.random() * 6 + "s";
+  heartsBox.appendChild(h);
+  setTimeout(() => h.remove(), 12500);
+}
+setInterval(spawnHeart, 600);
+
+/* ============================================
+   COUNTER SINCE SHE SAID YES
+   ============================================ */
+function updateCounter() {
+  let diff = Math.max(0, Date.now() - CONFIG.yesDate.getTime());
+  const s = Math.floor(diff / 1000);
+  document.getElementById("days").textContent = Math.floor(s / 86400);
+  document.getElementById("hours").textContent = Math.floor((s % 86400) / 3600);
+  document.getElementById("minutes").textContent = Math.floor((s % 3600) / 60);
+  document.getElementById("seconds").textContent = s % 60;
+}
+updateCounter();
+setInterval(updateCounter, 1000);
+
+/* ============================================
+   TYPEWRITER LETTER (starts when scrolled into view)
+   ============================================ */
+const typedEl = document.getElementById("typed");
+let typingStarted = false;
+
+function typeLetter() {
+  if (typingStarted) return;
+  typingStarted = true;
+  let i = 0;
+  const text = CONFIG.letter;
+  const timer = setInterval(() => {
+    typedEl.textContent += text.charAt(i++);
+    if (i >= text.length) {
+      clearInterval(timer);
+      typedEl.classList.add("done");
+    }
+  }, 35);
+}
+
+/* ============================================
+   SCROLL REVEAL
+   ============================================ */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      if (entry.target.id === "letter") typeLetter();
+    }
+  });
+}, { threshold: 0.2 });
+
+document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+/* ============================================
+   FINAL BUTTON: heart burst + message
+   ============================================ */
+const loveBtn = document.getElementById("loveBtn");
+const loveMsg = document.getElementById("loveMsg");
+let msgIndex = 0;
+
+loveBtn.addEventListener("click", () => {
+  loveMsg.textContent = CONFIG.loveMessages[msgIndex % CONFIG.loveMessages.length];
+  msgIndex++;
+  for (let i = 0; i < 25; i++) setTimeout(spawnHeart, i * 40);
+});
+
+/* Hero button also bursts hearts */
+document.getElementById("startBtn").addEventListener("click", () => {
+  for (let i = 0; i < 15; i++) setTimeout(spawnHeart, i * 50);
+});
+</script>
+</body>
+</html>
